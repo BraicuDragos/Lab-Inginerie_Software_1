@@ -31,7 +31,8 @@ public class Cars extends HttpServlet {
             throws ServletException, IOException {
         List<CarDto> cars = carsBean.findAllCars();
         request.setAttribute("cars", cars);
-        request.setAttribute("numberOfFreeParkingSpots", 10);
+        // 10 locuri în total, minus mașinile din baza de date (niciodată negativ)
+        request.setAttribute("numberOfFreeParkingSpots", Math.max(0, 10 - cars.size()));
         request.setAttribute("activePage", "Cars");
         request.getRequestDispatcher("/WEB-INF/pages/cars/cars.jsp").forward(request, response);
     }

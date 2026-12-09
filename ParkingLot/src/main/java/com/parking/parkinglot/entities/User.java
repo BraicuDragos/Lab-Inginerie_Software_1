@@ -1,6 +1,7 @@
 package com.parking.parkinglot.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,11 +15,12 @@ public class User {
     @Column(name = "password")
     private String password;
 
-    @Column(name = "email")
-    private String email;
-
-    @Column(name = "username")
+    @Column(name = "username", unique = true, nullable = false, length = 100)
     private String username;
+
+    @Email
+    @Column(name = "email", unique = true, nullable = false, length = 100)
+    private String email;
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
