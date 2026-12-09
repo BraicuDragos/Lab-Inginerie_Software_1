@@ -28,6 +28,13 @@ public class Car {
         this.owner = owner;
     }
 
+    @OneToOne(mappedBy = "car", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private CarPhoto photo;
+
+    public CarPhoto getPhoto() { return photo; }
+
+    public void setPhoto(CarPhoto photo) { this.photo = photo; }
+
     public String getParkingSpot() {
         return parkingSpot;
     }
