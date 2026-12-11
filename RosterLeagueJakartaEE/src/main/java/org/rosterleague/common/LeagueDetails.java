@@ -9,6 +9,7 @@
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
+
 package org.rosterleague.common;
 
 import java.io.Serial;
