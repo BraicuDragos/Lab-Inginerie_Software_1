@@ -14,6 +14,7 @@ package org.rosterleague.ejb;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -524,6 +525,43 @@ public class RequestBean implements Request, Serializable {
         Team homeTeam = em.find(Team.class, homeTeamId);
         Team awayTeam = em.find(Team.class, awayTeamId);
         em.persist(new Match(id, homeTeam, awayTeam, homeScore, awayScore));
+    }
+
+    @Override
+    public List<StandingDetails> getStandings(String leagueId) {
+        logger.info("getStandings");
+        List<StandingDetails> standings = new ArrayList<>();
+
+        List<Team> teams = em.createQuery("SELECT t FROM Team t WHERE t.league.id = :leagueId", Team.class)
+                .setParameter("leagueId", leagueId)
+                .getResultList();
+
+        for (Team team : teams) {
+            StandingDetails row = new StandingDetails(team.getName());
+
+            List<Match> matches = em.createQuery(
+                            "SELECT m FROM Match m WHERE m.homeTeam.id = :teamId OR m.awayTeam.id = :teamId", Match.class)
+                    .setParameter("teamId", team.getId())
+                    .getResultList();
+
+            for (Match match : matches) {
+                boolean isHome = match.getHomeTeam().getId().equals(team.getId());
+                int scored = isHome ? match.getHomeScore() : match.getAwayScore();
+                int conceded = isHome ? match.getAwayScore() : match.getHomeScore();
+
+                if (scored > conceded) {
+                    row.addMatch(3);
+                } else if (scored == conceded) {
+                    row.addMatch(1);
+                } else {
+                    row.addMatch(0);
+                }
+            }
+            standings.add(row);
+        }
+
+        standings.sort(Comparator.comparingInt(StandingDetails::getPoints).reversed());
+        return standings;
     }
 
     private List<PlayerDetails> copyPlayersToDetails(List<Player> players) {
