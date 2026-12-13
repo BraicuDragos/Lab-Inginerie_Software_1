@@ -512,9 +512,18 @@ public class RequestBean implements Request, Serializable {
 
     @Override
     public void clearAllEntities() {
+        em.createQuery("DELETE FROM Match").executeUpdate();
         em.createQuery("DELETE FROM Player").executeUpdate();
         em.createQuery("DELETE FROM Team").executeUpdate();
         em.createQuery("DELETE FROM League").executeUpdate();
+    }
+
+    @Override
+    public void createMatch(String id, String homeTeamId, String awayTeamId, int homeScore, int awayScore) {
+        logger.info("createMatch");
+        Team homeTeam = em.find(Team.class, homeTeamId);
+        Team awayTeam = em.find(Team.class, awayTeamId);
+        em.persist(new Match(id, homeTeam, awayTeam, homeScore, awayScore));
     }
 
     private List<PlayerDetails> copyPlayersToDetails(List<Player> players) {

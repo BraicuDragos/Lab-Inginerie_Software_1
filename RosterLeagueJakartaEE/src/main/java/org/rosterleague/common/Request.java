@@ -64,4 +64,6 @@ public interface Request {
     void removeTeam(String teamId);
 
     void clearAllEntities();
+
+    void createMatch(String id, String homeTeamId, String awayTeamId, int homeScore, int awayScore);
 }

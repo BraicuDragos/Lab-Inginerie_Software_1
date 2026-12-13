@@ -165,6 +165,18 @@ public class MainServlet extends HttpServlet {
             ejbRequest.addPlayer("P9", "T6");
             ejbRequest.addPlayer("P7", "T5");
 
+            // Matches: id, home team, away team, home score, away score
+            // League L1
+            ejbRequest.createMatch("M1", "T1", "T2", 2, 1);
+            ejbRequest.createMatch("M2", "T2", "T5", 0, 0);
+            ejbRequest.createMatch("M3", "T5", "T1", 1, 3);
+            ejbRequest.createMatch("M4", "T5", "T2", 2, 0);
+            ejbRequest.createMatch("M5", "T1", "T5", 2, 2);
+            // League L2
+            ejbRequest.createMatch("M6", "T3", "T4", 88, 92);
+            ejbRequest.createMatch("M7", "T4", "T3", 75, 80);
+            ejbRequest.createMatch("M8", "T3", "T4", 101, 99);
+
         } catch (Exception ex) {
             printer.println("Caught an exception: " + ex.getClass() + " : " + ex.getMessage());
             ex.printStackTrace(printer);
