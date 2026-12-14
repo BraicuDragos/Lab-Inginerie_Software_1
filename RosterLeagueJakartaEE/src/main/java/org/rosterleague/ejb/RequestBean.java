@@ -564,6 +564,23 @@ public class RequestBean implements Request, Serializable {
         return standings;
     }
 
+    @Override
+    public List<MatchDetails> getMatchesOfTeam(String teamId) {
+        logger.info("getMatchesOfTeam");
+        List<MatchDetails> result = new ArrayList<>();
+
+        List<Match> matches = em.createQuery(
+                        "SELECT m FROM Match m WHERE m.homeTeam.id = :teamId OR m.awayTeam.id = :teamId ORDER BY m.id", Match.class)
+                .setParameter("teamId", teamId)
+                .getResultList();
+
+        for (Match match : matches) {
+            result.add(new MatchDetails(match.getHomeTeam().getName(), match.getAwayTeam().getName(),
+                    match.getHomeScore(), match.getAwayScore()));
+        }
+        return result;
+    }
+
     private List<PlayerDetails> copyPlayersToDetails(List<Player> players) {
         List<PlayerDetails> detailsList = new ArrayList<>();
         for (Player player : players) {

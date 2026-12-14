@@ -304,6 +304,10 @@ public class MainServlet extends HttpServlet {
             printDetailsList(ejbRequest.getStandings("L1"));
             printer.println();
 
+            printer.println("Matches of team T1: ");
+            printDetailsList(ejbRequest.getMatchesOfTeam("T1"));
+            printer.println();
+
         } catch (Exception ex) {
             printer.println("Caught an exception: " + ex.getClass() + " : " + ex.getMessage());
             ex.printStackTrace(printer);

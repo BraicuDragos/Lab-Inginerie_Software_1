@@ -68,4 +68,6 @@ public interface Request {
     void createMatch(String id, String homeTeamId, String awayTeamId, int homeScore, int awayScore);
 
     List<StandingDetails> getStandings(String leagueId);
+
+    List<MatchDetails> getMatchesOfTeam(String teamId);
 }
